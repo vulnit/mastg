@@ -38,14 +38,14 @@ The following writing guidelines are available:
 
 ### Core Content Types
 
-- **[Tests](.github/instructions/mastg-test.instructions.md)** - Guidelines for writing security tests that validate MASWE weaknesses
-- **[Demos](.github/instructions/mastg-demo.instructions.md)** - Guidelines for creating demonstrative examples with working code samples
-- **[Knowledge](.github/instructions/mastg-knowledge.instructions.md)** - Guidelines for writing knowledge articles about mobile security concepts
-- **[Techniques](.github/instructions/mastg-techniques.instructions.md)** - Guidelines for documenting security testing techniques
-- **[Tools](.github/instructions/mastg-tools.instructions.md)** - Guidelines for documenting security testing tools
-- **[Apps](.github/instructions/mastg-apps.instructions.md)** - Guidelines for documenting test applications
-- **[Best Practices](.github/instructions/mastg-best-practice.instructions.md)** - Guidelines for writing security best practices and mitigations
-- **[Rules](.github/instructions/mastg-rules.instructions.md)** - Guidelines for writing static analysis rules
+- **[Tests](.agents/skills/mastg-test/SKILL.md)** - Guidelines for writing security tests that validate MASWE weaknesses
+- **[Demos](.agents/skills/mastg-demo/SKILL.md)** - Guidelines for creating demonstrative examples with working code samples
+- **[Knowledge](.agents/skills/mastg-knowledge/SKILL.md)** - Guidelines for writing knowledge articles about mobile security concepts
+- **[Techniques](.agents/skills/mastg-techniques/SKILL.md)** - Guidelines for documenting security testing techniques
+- **[Tools](.agents/skills/mastg-tools/SKILL.md)** - Guidelines for documenting security testing tools
+- **[Apps](.agents/skills/mastg-apps/SKILL.md)** - Guidelines for documenting test applications
+- **[Best Practices](.agents/skills/mastg-best-practice/SKILL.md)** - Guidelines for writing security best practices and mitigations
+- **[Rules](.agents/skills/mastg-rules/SKILL.md)** - Guidelines for writing static analysis rules
 
 ### Scripts and Automation
 
@@ -57,7 +57,7 @@ The following writing guidelines are available:
 ### General Guidelines
 
 - **[Markdown](.agents/skills/markdown-writing/SKILL.md)** - General markdown formatting guidelines for MASTG content
-- **[Porting MASTG v1 Tests to v2](.github/instructions/porting-mastg-v1-tests-to-v2.instructions.md)** - Guidelines for migrating MASTG V1 tests to the MASTG V2 format
+- **[Porting MASTG v1 Tests to v2](.agents/skills/porting-mastg-v1-tests-to-v2/SKILL.md)** - Guidelines for migrating MASTG V1 tests to the MASTG V2 format
 
 ## Content Quality Standards
 

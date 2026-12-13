@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG Tool Files'
-applyTo: 'tools/**/*.md'
+name: mastg-tools
+description: Create, update, or review MASTG-TOOL catalog pages under tools/, including their metadata, references, and deprecation notices.
 ---
+
+# Writing MASTG Tool Files
 
 Standards for authoring tool reference pages under `tools/`. These pages document tools used throughout tests, demos, and techniques in the MASTG.
 

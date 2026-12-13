@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG Knowledge Files'
-applyTo: 'knowledge/**/*.md'
+name: mastg-knowledge
+description: Create, update, or review MASTG-KNOW articles under knowledge/, including front matter and neutral explanations of platform features.
 ---
+
+# Writing MASTG Knowledge Files
 
 Authoring standards for the Knowledge articles under `knowledge/`.
 

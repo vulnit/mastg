@@ -7,7 +7,7 @@ description: Create, update, or review MASTG demo analysis artifacts that use Fr
 
 Before you make changes, inspect the demo Markdown file, its `run.sh`, the target artifact, and similar working demos.
 
-Read the general demo instructions in `.github/instructions/mastg-demo.instructions.md`. Then read only the references for the tools that the task uses:
+Read the [general demo instructions](../mastg-demo/SKILL.md). Then read only the references for the tools that the task uses:
 
 - Frida JavaScript: [references/frida.md](references/frida.md)
 - Frooky hook configuration: [references/frooky.md](references/frooky.md)

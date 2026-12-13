@@ -1,7 +1,9 @@
 ---
-name: 'Writing MASTG Technique Files'
-applyTo: 'techniques/**/*.md'
+name: mastg-techniques
+description: Create, update, or review MASTG-TECH pages under techniques/ that document reusable procedures and workflows.
 ---
+
+# Writing MASTG Technique Files
 
 Authoring standards for the techniques catalog under `techniques/`. Techniques document reusable procedures and workflows that are referenced by tests, demos, and other content across the guide.
 
