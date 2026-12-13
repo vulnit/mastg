@@ -23,7 +23,7 @@ Before contributing or reviewing content:
 
 ## Images
 
-Store non-demo image assets under `Document/Images/`. Use `Document/Images/Tools/` for tool-specific assets and `Document/Images/Chapters/<chapter-id>/` for assets associated with a chapter. Reference these assets from Markdown using paths that start with `Images/`.
+Store documentation images under `Document/Images/`. Use `Document/Images/Tools/` for tool-specific assets, `Document/Images/Chapters/<chapter-id>/` for chapter images, and `Document/Images/Demos/<demo-id>/` for demo images. Reference these assets from Markdown using paths that start with `Images/`.
 
 ## Link Validation
 

@@ -258,6 +258,9 @@ def id_usage(real_id: str, paths: set[str] | list[str]) -> tuple[list[str], set[
     users = sorted(path for path in paths if pattern.search(path))
     anchors = set()
     for path in users:
+        # Demo images use the ID but don't define a second component.
+        if path.startswith(f"Document/Images/Demos/{real_id}/"):
+            continue
         parts = path.split("/")
         index = next(index for index, part in enumerate(parts) if pattern.search(part))
         anchors.add("/".join(parts[: index + 1]))

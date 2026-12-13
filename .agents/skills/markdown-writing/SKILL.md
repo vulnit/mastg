@@ -8,7 +8,7 @@ Use the following guidance for decisions that require editorial or technical con
 ## Workflow
 
 - Before editing Markdown, read [`.markdownlint.jsonc`](../../../.markdownlint.jsonc) and [`.markdownlint-cli2.jsonc`](../../../.markdownlint-cli2.jsonc) to understand the repository's enforced Markdown writing and formatting rules.
-- Follow [`AGENTS.md`](../../../AGENTS.md) and the applicable component instructions for image locations and link validation scope.
+- Follow [`AGENTS.md`](../../../AGENTS.md) and the applicable component instructions for link validation scope.
 - Run commands from the repository root (`../../..`). Use `npm ci` to install the pinned lint dependencies.
 - Run `npm run lint:markdown` and `npm run check:links` before pushing changes, creating a pull request, or merging changes.
 
@@ -18,6 +18,8 @@ Use the following guidance for decisions that require editorial or technical con
 - **Links**: Use descriptive link text.
 
 ## Images
+
+Use the [repository image directories](../../../AGENTS.md#images) and start `src` paths with `Images/`. The website doesn't rewrite paths relative to a demo's Markdown file.
 
 Use HTML `<img>` elements instead of Markdown image syntax.
 

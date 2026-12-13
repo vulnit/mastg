@@ -10,7 +10,7 @@ SCRIPT = Path(__file__).with_name("assign_ids.py").resolve()
 
 
 class SharedDemoIdsTests(unittest.TestCase):
-    def test_assigning_ids_preserves_shared_file_links(self):
+    def test_assigning_ids_preserves_shared_file_links_and_demo_images(self):
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory)
             env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
@@ -49,6 +49,11 @@ class SharedDemoIdsTests(unittest.TestCase):
             consumer = category / "MASTG-DEMO-0x02"
             (consumer / "MastgTest.kt").symlink_to("../MASTG-DEMO-0x01/MastgTest.kt")
             (consumer / "Shared.kt").symlink_to("../MASTG-DEMO-0001/MastgTest.kt")
+            images = repo / "Document/Images/Demos" / consumer.name
+            images.mkdir(parents=True)
+            (images / "screen.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+            with (consumer / f"{consumer.name}.md").open("a") as page:
+                page.write(f'\n<img src="Images/Demos/{consumer.name}/screen.svg" alt="Demo" />\n')
             git("add", ".")
 
             subprocess.run(
@@ -75,6 +80,10 @@ class SharedDemoIdsTests(unittest.TestCase):
                 self.assertTrue(link.is_symlink())
                 self.assertEqual(os.readlink(link), "../MASTG-DEMO-0001/MastgTest.kt")
                 self.assertEqual(existing_source.read_text(), existing_content)
+            with self.subTest("demo image moves with its reference"):
+                image = "Images/Demos/MASTG-DEMO-0999/screen.svg"
+                self.assertTrue((repo / "Document" / image).is_file())
+                self.assertIn(image, (consumer / "MASTG-DEMO-0999.md").read_text())
             with self.subTest("verification succeeds"):
                 result = subprocess.run(
                     [sys.executable, str(SCRIPT), "verify"],

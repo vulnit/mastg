@@ -45,7 +45,7 @@ The script uses files committed after `origin/master` and files in the Git index
 
    `git mv` stages renamed paths. For other content changes, the command restages a file only when that file was already staged. Review `git status` and stage other corrected files before verification.
 
-5. Verify the result and confirm that the next IDs increased:
+5. Check that relative symlinks in renamed demo directories point to the updated paths and resolve to existing files. Verify the result and confirm that the next IDs increased:
 
    ```text
    python3 .agents/skills/mastg-assign-ids/scripts/assign_ids.py verify

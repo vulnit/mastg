@@ -1,6 +1,6 @@
 ---
 name: 'Writing MASTG Demo Files'
-applyTo: 'demos/**/*.md'
+applyTo: 'demos/**'
 ---
 
 A collection of demos (demonstrative examples) of the test that include working code samples and test scripts to ensure reproducibility and reliability.
@@ -12,14 +12,32 @@ Code samples (`*.kt`, `*.swift`, `*.cpp`, `*.xml`, `*.plist`, `*.proto`)
 - Build customization files (`build.gradle.kts.*`, `proguard-rules.pro`, `CMakeLists.txt`, `entitlements.plist`)
 - Testing code (e.g. `*.sh`, `*.py`)
 - Output files (e.g. `*.txt`, `*.json`, `*.sarif`)
-- Image assets (e.g. `*.png`, `*.jpg`, `*.svg`, `*.webp`)
 
 **Language:** The samples are written in **Kotlin** or **Swift**, depending on the platform. In some cases, the samples will also include configuration files such as `AndroidManifest.xml` or `Info.plist`.
 
-**Decompiled Code:** Decompiled code must be provided if the demo involves static analysis.
+## Building the App and Generating Artifacts
 
-- **Android:** Follow the instructions in ["MASTestApp for Android - Run the Extraction Script"](https://github.com/cpholguera/mas-app-android) to obtain the relevant files, such as the reversed `AndroidManifest.xml` and the `MastgTest_reversed.java`, which is the MASTestApp's main file. Including the full version of these files is also useful for understanding the code in the context of the application, regardless of whether the demo focuses on a specific snippet.
-- **iOS:** Follow the instructions in ["MASTestApp for iOS - Reverse Engineering"](https://github.com/cpholguera/MASTestApp-iOS) to obtain the relevant files, such as the IPA file and the reversed `Info.plist` already converted to XML format. Currently, you need to extract the main binary, MASTestApp, manually, and include it in the demo folder (we allow this for now since the files are sufficiently small). The demos will typically use reverse engineering tools, such as `r2`, on this binary.
+**Never invent or write by hand any demo file that results from building or analyzing the app.** For example:
+
+- **Application binary** (for example, `MASTestApp`, or the `.so` library of an Android demo with native code): built from the sample code.
+- **Reverse-engineered files** (for example, `MastgTest_reversed.java`, `AndroidManifest_reversed.xml`): extracted from the application binary.
+- **Output files** (for example, `output.txt`, `output.json`, `output.asm`): produced by running the demo's scripts, such as `run.sh`.
+
+Produce them by cloning the app of the demo, building and running it on a device, and extracting the files from that build:
+
+- **Android:** [cpholguera/mas-app-android](https://github.com/cpholguera/mas-app-android). Copy the demo's files into the app at the paths listed in [Android: App Customization Files](#android-app-customization-files), build the APK with `./gradlew assembleDebug`, and install it on a device. Then follow ["MASTestApp for Android - Run the Extraction Script"](https://github.com/cpholguera/mas-app-android) to obtain the reversed `AndroidManifest.xml` and `MastgTest_reversed.java`, which is the MASTestApp's main file. Including the full version of these files is also useful for understanding the code in the context of the application, regardless of whether the demo focuses on a specific snippet. Demos with native code also include the native library (for example, `librootcheck.so`) from that same build.
+- **iOS:** [cpholguera/mas-app-ios](https://github.com/cpholguera/mas-app-ios). Copy the demo's files into the app at the paths listed in [iOS: App Customization Files](#ios-app-customization-files), then follow its README to build and run the app on a device or simulator. Then follow ["MASTestApp for iOS - Reverse Engineering"](https://github.com/cpholguera/mas-app-ios) to obtain the IPA file and the reversed `Info.plist` already converted to XML format. Currently, you need to extract the main binary, MASTestApp, manually, and include it in the demo folder (we allow this for now since the files are sufficiently small).
+
+Demos that analyze a binary, either the iOS main binary or an Android native library, typically use reverse engineering tools such as `r2` on it. See [Writing r2 scripts](../../.agents/skills/mastg-demo-tooling/references/radare2.md).
+
+Don't edit these files to match the sample or the write-up. When you change the sample code or a script, regenerate them.
+
+A demo isn't ready for review until it has been verified end to end:
+
+- The app builds and runs with the demo's files.
+- The artifacts come from that build, including the decompiled code for demos that only need static analysis.
+- The decompiled code was generated from the current sample, and the line numbers cited in the demo point to the code they describe.
+- The outputs match what the Observation and Evaluation describe.
 
 The **demos MUST WORK**. See [Code Samples](#code-samples).
 
@@ -69,18 +87,12 @@ run.sh*
 
 ## Images
 
-Store images introduced for a demo in that demo's directory. Reference them with a relative path so that the demo remains self-contained.
+Store demo images in `Document/Images/Demos/<demo-id>/`. Don't use paths relative to the demo's Markdown file. The website serves the page from a different location and doesn't rewrite those paths.
 
-For example, `implicit-intent-choose-app.png` is stored in `demos/android/MASVS-CODE/MASTG-DEMO-0136/`. From the Markdown file in that directory, reference it as:
-
-```html
-<img src="implicit-intent-choose-app.png" width="50%" />
-```
-
-You can reuse images from other demos to avoid duplication. For example, @MASTG-DEMO-0140 references the same image as:
+You can reuse images from other demos to avoid duplication. For example, @MASTG-DEMO-0140 references an image from @MASTG-DEMO-0136:
 
 ```html
-<img src="../MASTG-DEMO-0136/implicit-intent-choose-app.png" width="50%" />
+<img src="Images/Demos/MASTG-DEMO-0136/implicit-intent-choose-app.png" alt="Android app chooser" width="50%" />
 ```
 
 ## Android: App Customization Files
@@ -145,6 +157,7 @@ The build system (`.github/workflows/build-ios-demos.yml`) processes the followi
 | Demo file | Purpose |
 | --- | --- |
 | `MastgTest.swift` | Replaces `MASTestApp/MastgTest.swift` (main test entry point) |
+| `MASTestAppApp.swift` | Replaces `MASTestApp/MASTestAppApp.swift` (app entry point) |
 | `Info.plist` | Replaces `MASTestApp/Info.plist` (app configuration) |
 | `entitlements.plist` | Passed to `ldid` during signing (for example, to request `com.apple.developer.associated-domains`) |
 
@@ -279,6 +292,25 @@ Include these if relevant:
 ## Attacker Apps
 
 Demos with `kind: attack` represent a self-contained attacker app that targets a victim app. They have additional requirements beyond those of regular demos.
+
+### Safety Requirements
+
+Attacker apps are published by OWASP, so they **MUST** be harmless by design and scoped to the demo's sample app. The website automatically shows an "Attacker App Disclaimer" banner on every demo with `kind: attack`, and its statements must remain true for every attacker app.
+
+**Harmless by design:**
+
+- Keep the attacker app a minimal proof of concept that demonstrates the weakness and nothing more.
+- Only use public, documented platform APIs, and only permissions or special access that the user explicitly grants, such as enabling an accessibility service or allowing overlays.
+- Don't exploit vulnerabilities in the operating system or in apps other than the demo's sample app. Don't use hidden or private APIs, native exploits, privilege escalation, or root.
+- Don't persist beyond the demo (for example, no boot receivers, scheduled jobs, or foreground services that keep running), and don't hide the app or its activity from the user.
+- Don't send data off the device. Show the results in the attacker app's UI or in logcat only.
+- Use benign, clearly labeled payloads (for example, `COMPROMISED BY ATTACKER` in a file in the attacker's own cache), and don't modify anything outside the attacker app and the sample app.
+
+**Scoped to the sample app:**
+
+- Target only the MASTestApp sample (`org.owasp.mastestapp`) from the linked demo, for example with explicit component names, the sample's custom intent actions, or authorities.
+- When an API can observe or interact with other apps, restrict it to the sample's package. For example, set `android:packageNames="org.owasp.mastestapp"` in an accessibility service configuration and `packageNames` in `AccessibilityServiceInfo`. If the demo needs to show that a real attacker wouldn't use such a filter, explain it in the "Sample" section instead of removing the filter.
+- Use dummy data only, and tell readers in the "Steps" section to use a test device or emulator and to disable or uninstall the attacker app, and revoke any special access, when they've finished.
 
 ### config.yml
 
@@ -423,7 +455,7 @@ Code samples for demos **must be** **created using one of our test apps** to ens
 - [https://github.com/cpholguera/mas-app-android](https://github.com/cpholguera/mas-app-android)
 - [https://github.com/cpholguera/mas-app-ios](https://github.com/cpholguera/mas-app-ios)
 
-Simply clone the repository and follow the instructions in the README files to run the apps on your local machine. You **must use these apps to validate the demos** before submitting them to the MASTG.
+See [Building the App and Generating Artifacts](#building-the-app-and-generating-artifacts) to build and run them. You **must use these apps to validate the demos** before submitting them to the MASTG.
 
 ### File
 
