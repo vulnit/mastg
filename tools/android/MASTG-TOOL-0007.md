@@ -1,5 +1,6 @@
 ---
 title: Android Studio
+id: MASTG-TOOL-0007
 platform: android
 source: https://developer.android.com/studio/index.html
 ---
